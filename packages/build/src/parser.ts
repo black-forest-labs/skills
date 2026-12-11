@@ -215,7 +215,17 @@ export async function parseRuleFile(
     }
   }
 
-  section = frontmatter.section ? parseInt(frontmatter.section) : section || 0;
+  if (frontmatter.section !== undefined) {
+    const explicitSection = frontmatter.section.trim();
+    section = /^\+?\d+$/.test(explicitSection) ? Number(explicitSection) : NaN;
+    if (!Number.isSafeInteger(section) || section <= 0) {
+      throw new Error(`${filename}: frontmatter section must be a positive integer`);
+    }
+  } else if (!Number.isSafeInteger(section) || section <= 0) {
+    throw new Error(
+      `${filename}: no section found; add a filename prefix to sectionMap or set a positive integer section in frontmatter`,
+    );
+  }
 
   const rule: Rule = {
     id: "",
