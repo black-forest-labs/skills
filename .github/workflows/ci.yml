@@ -33,6 +33,9 @@ jobs:
 
       - run: pnpm install
 
+      - name: Test rule parsing
+        run: pnpm test
+
       - name: Validate AGENTS.md is up-to-date
         run: pnpm validate
 

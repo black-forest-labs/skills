@@ -151,12 +151,7 @@ async function buildSkill(skillConfig: SkillConfig) {
   const ruleData: RuleFile[] = [];
   for (const file of ruleFiles) {
     const filePath = join(skillConfig.rulesDir, file);
-    try {
-      const parsed = await parseRuleFile(filePath, skillConfig.sectionMap);
-      ruleData.push(parsed);
-    } catch (error) {
-      console.error(`  Error parsing ${file}:`, error);
-    }
+    ruleData.push(await parseRuleFile(filePath, skillConfig.sectionMap));
   }
 
   // Group rules by section

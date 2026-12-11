@@ -8,6 +8,7 @@
     "build-flux": "tsx src/build.ts --skill=flux-image-best-practices",
     "build-api": "tsx src/build.ts --skill=bfl-api",
     "validate": "tsx src/validate.ts",
+    "test": "node --import tsx --test tests/parser.test.ts",
     "dev": "pnpm build && pnpm validate"
   },
   "keywords": [
