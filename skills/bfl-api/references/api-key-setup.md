@@ -31,7 +31,7 @@ If not set, follow the steps below.
 
 When `BFL_API_KEY` is not set in the current session:
 
-1. **Check for existing `.env`** (quiet mode, prints nothing but the verdict):
+1. **Check for existing `.env`**:
    ```bash
    grep -q '^BFL_API_KEY=' .env 2>/dev/null && echo "Found in .env" || echo "Not in .env"
    ```

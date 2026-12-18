@@ -13,7 +13,7 @@ Use this skill when integrating BFL FLUX APIs into applications for image genera
 
 ## First: Check API Key
 
-**Before generating images, verify your API key is set, without printing it** (never `echo` the key, it would be exposed in the agent's context):
+**Before generating images, verify your API key is set, without printing it**:
 
 ```bash
 [ -n "$BFL_API_KEY" ] && echo "OK: BFL_API_KEY is set" || echo "Error: BFL_API_KEY is not set"
@@ -150,8 +150,6 @@ FLUX.2 models support multiple input images for combining elements, style transf
 **Required**: The `BFL_API_KEY` environment variable must be set before using the API.
 
 ### Quick Check
-
-Check existence only. Never print the key value.
 
 ```bash
 [ -n "$BFL_API_KEY" ] && echo "OK: BFL_API_KEY is set" || echo "Error: BFL_API_KEY is not set"
