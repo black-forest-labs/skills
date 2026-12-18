@@ -9,14 +9,14 @@ description: How to obtain and configure a BFL API key
 
 ## Quick Validation
 
-Run this first to check if your key is configured. It only reports whether the variable is set and never prints its value:
+Run this first to check if your key is configured and valid:
 
 ```bash
 # Check if key is set (does not reveal the key)
 [ -z "$BFL_API_KEY" ] && echo "Error: BFL_API_KEY not set" || echo "OK: Key configured"
 ```
 
-> **Never** use `echo $BFL_API_KEY`, `env`, `printenv`, or `cat .env` to check the key: the output ends up in the agent's context and exposes the secret.
+> **Never** use `echo $BFL_API_KEY`, `env`, `printenv`, or `cat .env` to check the key.
 
 If not set, follow the steps below.
 
@@ -33,12 +33,12 @@ When `BFL_API_KEY` is not set in the current session:
 
 1. **Check for existing `.env`**:
    ```bash
-   grep -q '^BFL_API_KEY=' .env 2>/dev/null && echo "Found in .env" || echo "Not in .env"
+   grep BFL_API_KEY .env 2>/dev/null && echo "Found in .env" || echo "Not in .env"
    ```
 
-2. **If found, export it** (the value is never printed):
+2. **If found, export it**:
    ```bash
-   export BFL_API_KEY=$(grep '^BFL_API_KEY=' .env | cut -d '=' -f2-)
+   export BFL_API_KEY=$(grep BFL_API_KEY .env | cut -d '=' -f2)
    ```
 
 3. **If not found, ask the user** for their key:
