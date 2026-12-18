@@ -13,7 +13,7 @@ Use this skill when integrating BFL FLUX APIs into applications for image genera
 
 ## First: Check API Key
 
-**Before generating images, verify your API key is set, without printing it**:
+**Before generating images, verify your API key is set**:
 
 ```bash
 [ -n "$BFL_API_KEY" ] && echo "OK: BFL_API_KEY is set" || echo "Error: BFL_API_KEY is not set"
