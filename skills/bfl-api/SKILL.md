@@ -13,13 +13,13 @@ Use this skill when integrating BFL FLUX APIs into applications for image genera
 
 ## First: Check API Key
 
-**Before generating images, verify your API key is set:**
+**Before generating images, verify your API key is set**:
 
 ```bash
-echo $BFL_API_KEY
+[ -n "$BFL_API_KEY" ] && echo "OK: BFL_API_KEY is set" || echo "Error: BFL_API_KEY is not set"
 ```
 
-If empty or you see "Not authenticated" errors, see [API Key Setup](#api-key-setup) below.
+If not set or you see "Not authenticated" errors, see [API Key Setup](#api-key-setup) below.
 
 ## Important: Image URLs Expire in 10 Minutes
 
@@ -152,7 +152,7 @@ FLUX.2 models support multiple input images for combining elements, style transf
 ### Quick Check
 
 ```bash
-echo $BFL_API_KEY
+[ -n "$BFL_API_KEY" ] && echo "OK: BFL_API_KEY is set" || echo "Error: BFL_API_KEY is not set"
 ```
 
 ### If Not Set
